@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran DANA</title>
+    <!-- Font Awesome untuk ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            max-width: 400px;
+            width: 100%;
+            padding: 30px;
+            text-align: center;
+        }
+        .logo {
+            font-size: 60px;
+            color: #2d9cdb;
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+        .info-box {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 1px solid #e9ecef;
+        }
+        .info-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px dashed #dee2e6;
+        }
+        .info-item:last-child {
+            border-bottom: none;
+        }
+        .info-label {
+            font-weight: 600;
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .info-label i {
+            color: #2d9cdb;
+            width: 20px;
+        }
+        .info-value {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            letter-spacing: 1px;
+        }
+        .nomor {
+            font-size: 20px;
+            color: #2d9cdb;
+        }
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: left;
+            font-size: 13px;
+            color: #856404;
+            margin-bottom: 25px;
+        }
+        .warning i {
+            margin-right: 8px;
+            color: #ffc107;
+        }
+        .btn {
+            background: #2d9cdb;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn:hover {
+            background: #2389c0;
+        }
+        .btn i {
+            font-size: 18px;
+        }
+        .footer {
+            margin-top: 25px;
+            font-size: 12px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="logo">
+            <i class="fas fa-wallet"></i>
+        </div>
+        <h2>Pembayaran via DANA</h2>
+        <div class="subtitle">Silakan transfer sesuai total belanja Anda</div>
+
+        <div class="info-box">
+            <div class="info-item">
+                <span class="info-label"><i class="fas fa-user"></i> Atas Nama</span>
+                <span class="info-value">AG</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label"><i class="fas fa-phone-alt"></i> Nomor DANA</span>
+                <span class="info-value nomor">0859 2298 5468</span>
+            </div>
+        </div>
+
+        <div class="warning">
+            <i class="fas fa-exclamation-triangle"></i>
+            <strong>Penting:</strong> Pastikan nomor tujuan benar. Kami tidak bertanggung jawab atas kesalahan transfer.
+        </div>
+
+        <button class="btn" onclick="copyNumber()">
+            <i class="far fa-copy"></i> Salin Nomor DANA
+        </button>
+
+        <div class="footer">
+            * Konfirmasi pembayaran via WhatsApp setelah transfer
+        </div>
+    </div>
+
+    <script>
+        function copyNumber() {
+            const number = "085922985468";
+            navigator.clipboard.writeText(number).then(() => {
+                alert("Nomor berhasil disalin: " + number);
+            }).catch(err => {
+                alert("Gagal menyalin, silakan salin manual: " + number);
+            });
+        }
+    </script>
+</body>
+</html>
